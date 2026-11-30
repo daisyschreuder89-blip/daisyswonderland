@@ -1152,20 +1152,33 @@
    BOOKSHELF COURSE HOTSPOT
    ======================================== */
 
-        .course-hotspot {
+        .law-hotspot {
             position: absolute;
-
-            /* Adjust to match the book behind the ladder */
+/* Adjust to match the book behind the ladder */
             left: 25%;
             top: 26%;
             width: 3%;
             height: 14%;
-
             border: none;
             background: transparent;
             padding: 0;
             cursor: pointer;
-        
+
+            z-index: 10;
+        }
+
+        /* BOOKSHELF COURSE HOTSPOT */
+
+        .philosophy-hotspot {
+            position: absolute;
+            left: 30%;
+            top: 26%;
+            width: 3%;
+            height: 14%;
+border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
             z-index: 10;
         }
 
@@ -1290,7 +1303,8 @@
         <button class="korean-hotspot magical-dust" type="button" aria-label="Open Korean study"></button>
         <button class="spanish-hotspot magical-dust" type="button" aria-label="Open Spanish study"></button>
         <button class="panama-hotspot breathing-hotspot" type="button" aria-label="Panama Memories"></button>
-        <button class="course-hotspot magical-dust" type="button" aria-label="Open course library"></button>
+        <button class="law-hotspot magical-dust" type="button" aria-label="Open law course"></button>
+        <button class="philosophy-hotspot magical-dust" type="button" aria-label="Open philosophy course"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
         <div class="cat-eye eye-left"></div>
         <div class="cat-eye eye-right"></div>
@@ -1353,7 +1367,8 @@
         const miniWindowTitle = document.querySelector(".mini-window-title");
         const panama = document.querySelector(".panama-hotspot");
         const domHotspot = document.querySelector(".dom-hotspot");
-        const courseHotspot = document.querySelector(".course-hotspot");
+        const lawHotspot = document.querySelector(".law-hotspot");
+        const philosophyHotspot = document.querySelector(".philosophy-hotspot");
 
 
 
@@ -1411,8 +1426,12 @@
             openMiniWindow("dom-course.html", "JavaScript + DOM");
         });
 
-        courseHotspot.addEventListener("click", () => {
+        lawHotspot.addEventListener("click", () => {
             openMiniWindow("understanding law.html", "Understanding Law");
+        });
+
+        philosophyHotspot.addEventListener("click", () => {
+            openMiniWindow("philosophy.html", "Course Library");
         });
 
 
