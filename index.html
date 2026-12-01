@@ -1154,7 +1154,7 @@
 
         .law-hotspot {
             position: absolute;
-/* Adjust to match the book behind the ladder */
+            /* Adjust to match the book behind the ladder */
             left: 25%;
             top: 26%;
             width: 3%;
@@ -1175,7 +1175,20 @@
             top: 26%;
             width: 3%;
             height: 14%;
-border: none;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .linguistics-hotspot {
+            position: absolute;
+            left: 45%;
+            top: 26.5%;
+            width: 4%;
+            height: 4%;
+            border: none;
             background: transparent;
             padding: 0;
             cursor: pointer;
@@ -1305,6 +1318,7 @@ border: none;
         <button class="panama-hotspot breathing-hotspot" type="button" aria-label="Panama Memories"></button>
         <button class="law-hotspot magical-dust" type="button" aria-label="Open law course"></button>
         <button class="philosophy-hotspot magical-dust" type="button" aria-label="Open philosophy course"></button>
+        <button class="linguistics-hotspot magical-dust" type="button" aria-label="Open course linguistics course"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
         <div class="cat-eye eye-left"></div>
         <div class="cat-eye eye-right"></div>
@@ -1369,6 +1383,7 @@ border: none;
         const domHotspot = document.querySelector(".dom-hotspot");
         const lawHotspot = document.querySelector(".law-hotspot");
         const philosophyHotspot = document.querySelector(".philosophy-hotspot");
+        const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
 
 
 
@@ -1434,6 +1449,9 @@ border: none;
             openMiniWindow("philosophy.html", "Course Library");
         });
 
+        linguisticsHotspot.addEventListener("click", () => {
+            openMiniWindow("linguistics.html", "Course Library");
+        });
 
         //*computer**//
         const computer = document.querySelector(".computer-hotspot");
