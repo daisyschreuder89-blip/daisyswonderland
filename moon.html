@@ -587,8 +587,8 @@
         zh: "一弯细月正在慢慢变亮。夜空正一点点展开。"
       },
       "First Quarter": {
-        en: "Half the Moon is bright tonight. The cycle is moving steadily forward.",
-        zh: "今晚半轮月亮被照亮。月相周期正稳稳向前。"
+        en: "The Moon is growing brighter. The cycle is moving steadily forward.",
+        zh: "月亮正在渐渐变亮。月相周期正稳稳向前。"
       },
       "Waxing Gibbous": {
         en: "The Moon is almost full. The night is gathering light.",
@@ -603,12 +603,12 @@
         zh: "满月已经过去，但夜空依然明亮。"
       },
       "Last Quarter": {
-        en: "Half the Moon remains. The cycle is gently turning inward.",
-        zh: "还剩半轮月光。月相正温柔地向内收拢。"
+        en: "The moonlight is slowly receding. The cycle is gently turning inward.",
+        zh: "月光正在慢慢消退。月相正温柔地向内收拢。"
       },
-      "Third Quarter": {
-        en: "Half the Moon remains. The cycle is gently turning inward.",
-        zh: "还剩半轮月光。月相正温柔地向内收拢。"
+      "One Third Remaining": {
+        en: "About a third of the Moon remains illuminated. The darkness slowly takes over.",
+        zh: "约三分之一的月面仍被照亮。黑暗正渐渐笼罩月亮。"
       },
       "Waning Crescent": {
         en: "Only a small crescent remains. Rest is coming before a new beginning.",
@@ -629,8 +629,8 @@
       },
       "First Quarter": {
         zhName: "上弦月",
-        en: "Half of the Moon's visible face is illuminated. The Moon is about one quarter of the way through its cycle.",
-        zh: "我们看到的月面有一半被照亮。月亮大约完成了整个月相周期的四分之一。"
+        en: "The Moon is near the first quarter of its cycle, with its illuminated portion increasing.",
+        zh: "月亮处于上弦月前后，被照亮的部分正在增加。"
       },
       "Waxing Gibbous": {
         zhName: "盈凸月",
@@ -649,13 +649,8 @@
       },
       "Last Quarter": {
         zhName: "下弦月",
-        en: "Half of the visible Moon is illuminated again, but on the opposite side from the First Quarter.",
-        zh: "我们再次看到一半月面被照亮，但亮面与上弦月相反。"
-      },
-      "Third Quarter": {
-        zhName: "下弦月",
-        en: "Half of the visible Moon is illuminated again, but on the opposite side from the First Quarter.",
-        zh: "我们再次看到一半月面被照亮，但亮面与上弦月相反。"
+        en: "The Moon is near its last quarter, with its illuminated portion decreasing.",
+        zh: "月亮处于下弦月前后，被照亮的部分正在减少。"
       },
       "Waning Crescent": {
         zhName: "残月（渐亏）",
@@ -688,13 +683,13 @@
 
     function updateLiveMoon() {
       const liveMoon = getLiveMoonData();
-      showPhaseExplanation(liveMoon.phase);
+      showPhaseExplanation(liveMoon.phase, liveMoon.illuminationPercent);
       $("illumination").textContent =
         `${liveMoon.illuminationPercent}% illuminated · 照亮比例 ${liveMoon.illuminationPercent}%`;
       renderRealisticMoon(liveMoon.illuminationPercent, liveMoon.phase);
     }
 
-    function showPhaseExplanation(phase) {
+    function showPhaseExplanation(phase, illuminationPercent) {
       const info = phaseInfo[phase];
 
       if (!info) {
@@ -705,11 +700,17 @@
         return;
       }
 
+      const oneThirdRemaining =
+        (phase === "Last Quarter" || phase === "Waning Crescent") &&
+        illuminationPercent >= 28 && illuminationPercent <= 40;
       $("phaseName").textContent = `${phase} · ${info.zhName}`;
       $("phaseExplanation").innerHTML =
-        `${info.en}<span class="zh">${info.zh}</span>`;
+        oneThirdRemaining
+          ? `About one third of the visible Moon is illuminated, and the illuminated portion is decreasing.<span class="zh">约三分之一的月面被照亮，亮面正在缩小。</span>`
+          : `${info.en}<span class="zh">${info.zh}</span>`;
 
-      const story = tonightStories[phase];
+      // A more specific description near one-third illumination.
+      const story = tonightStories[oneThirdRemaining ? "One Third Remaining" : phase];
       if (story) {
         $("tonightStory").innerHTML =
           `${story.en}<span class="zh">${story.zh}</span>`;
@@ -739,7 +740,7 @@
         // 0 = full Moon, PI = new Moon.
         const phaseAngle = Math.acos(2 * illumination - 1);
         const waxing = phase.startsWith("Waxing") || phase === "First Quarter";
-        const waning = phase.startsWith("Waning") || phase === "Last Quarter" || phase === "Third Quarter";
+        const waning = phase.startsWith("Waning") || phase === "Last Quarter";
         const side = waxing ? 1 : waning ? -1 : 1;
         const sunX = side * Math.sin(phaseAngle);
         const sunZ = Math.cos(phaseAngle);
