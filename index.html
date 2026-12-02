@@ -1195,6 +1195,19 @@
             z-index: 10;
         }
 
+        .movie-hotspot {
+    position: absolute;
+    left: 46.5%;
+    top: 45%;
+    width: 8%;
+    height: 2%;
+border: none;
+    background: transparent;
+padding: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
         /* ========================================
    REUSABLE MAGICAL DUST EFFECT
    ======================================== */
@@ -1319,6 +1332,7 @@
         <button class="law-hotspot magical-dust" type="button" aria-label="Open law course"></button>
         <button class="philosophy-hotspot magical-dust" type="button" aria-label="Open philosophy course"></button>
         <button class="linguistics-hotspot magical-dust" type="button" aria-label="Open course linguistics course"></button>
+        <button class="movie-hotspot magical-dust" type="button" aria-label="Open how movies speak course"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
         <div class="cat-eye eye-left"></div>
         <div class="cat-eye eye-right"></div>
@@ -1384,6 +1398,7 @@
         const lawHotspot = document.querySelector(".law-hotspot");
         const philosophyHotspot = document.querySelector(".philosophy-hotspot");
         const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
+        const movieHotspot = document.querySelector(".movie-hotspot");
 
 
 
@@ -1452,6 +1467,10 @@
         linguisticsHotspot.addEventListener("click", () => {
             openMiniWindow("linguistics.html", "Course Library");
         });
+        
+movieHotspot.addEventListener("click", () => {
+    openMiniWindow("movie.html", "Course Library");
+});
 
         //*computer**//
         const computer = document.querySelector(".computer-hotspot");
