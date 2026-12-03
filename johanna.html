@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Johanna van Gogh-Bonger | Wonderland Library</title>
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: radial-gradient(ellipse at top, #51432d, #21180f 75%);
+            color: #54351f;
+            font-family: Georgia, 'Times New Roman', serif;
+            padding: 14px;
+            display: grid;
+            place-items: center;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .cover {
+            width: min(1120px, 100%);
+            padding: 12px;
+            border: 3px double #b68a4e;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #392116, #70452a 45%, #352016);
+            box-shadow: 0 12px 35px #0009, inset 0 0 0 5px #2c1a12, inset 0 0 0 8px #9a6b37;
+        }
+
+        .book {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 480px;
+            box-shadow: 0 0 0 2px #a8783d;
+        }
+
+        .illustration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7c58b;
+            box-shadow: inset -10px 0 20px #7b4a2633;
+        }
+
+        .illustration img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .page {
+            position: relative;
+            padding: clamp(24px, 4vw, 54px);
+            background: radial-gradient(ellipse at center, #fae8c4, #eac58b);
+            box-shadow: inset 8px 0 16px #79502544, inset 0 0 30px #98602c33;
+            min-width: 0;
+        }
+
+        .page:before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #b58b5055;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        .eyebrow {
+            text-align: center;
+            letter-spacing: .25em;
+            font-size: 15px;
+            color: #79502d;
+            margin: 10px 0 12px;
+        }
+
+        .orn {
+            text-align: center;
+            color: #aa793e;
+            font-size: 24px;
+            margin: 8px 0 24px;
+        }
+
+        .chapter {
+            display: grid;
+            grid-template-columns: 30px 1fr;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            border-bottom: 1px dotted #a87e4d88;
+            background: transparent;
+            padding: 14px 0;
+            color: #54351f;
+            align-items: start;
+        }
+
+        .chapter:hover,
+        .chapter:focus-visible {
+            color: #9b572b;
+            background: #fff5dc55;
+        }
+
+        .number {
+            color: #a16d36;
+            font-size: 15px;
+        }
+
+        .chapter strong {
+            font-weight: normal;
+            font-size: 18px;
+        }
+
+        .chapter small {
+            display: block;
+            font-size: 12px;
+            margin-top: 5px;
+            line-height: 1.4;
+            color: #795a3d;
+        }
+
+        .primary {
+            display: block;
+            margin: 25px auto 0;
+            background: linear-gradient(#9b6638, #6a3b20);
+            color: #fff1d1;
+            border: 3px double #d9ae71;
+            border-radius: 9px;
+            padding: 12px 20px;
+            box-shadow: 0 3px 5px #52351f55;
+        }
+
+        .primary:hover {
+            filter: brightness(1.15);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .toolbar button,
+        .toolbar a {
+            background: #f8e6c1;
+            color: #654322;
+            border: 1px solid #b58b50;
+            border-radius: 5px;
+            padding: 7px 10px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .toolbar button:hover,
+        .toolbar a:hover {
+            background: #fff4da;
+        }
+
+        .reader {
+            display: none;
+        }
+
+        .reading .reader {
+            display: block;
+        }
+
+        .reading .contents {
+            display: none;
+        }
+
+        .reader h2 {
+            font-weight: normal;
+            margin: 10px 0;
+            font-size: 24px;
+        }
+
+        .reader iframe {
+            width: 100%;
+            height: clamp(360px, 65dvh, 800px);
+            border: 1px solid #b58b50;
+            background: white;
+        }
+
+        .reader article {
+            line-height: 1.8;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .expanded .book {
+            grid-template-columns: 1fr;
+        }
+
+        .expanded .illustration {
+            display: none;
+        }
+
+        .expanded .reader iframe {
+            height: calc(100dvh - 160px);
+            min-height: 300px;
+        }
+
+        .expanded .page {
+            padding: 24px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #806044;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #987043;
+            font-size: 12px;
+            letter-spacing: .08em;
+            margin-top: 20px;
+        }
+
+        @media(max-width:650px) {
+            body {
+                padding: 8px;
+            }
+
+            .cover {
+                padding: 7px;
+            }
+
+            .book {
+                grid-template-columns: 1fr;
+            }
+
+            .illustration img {
+                max-height: 65dvh;
+                object-fit: contain;
+            }
+
+            .page {
+                padding: 30px 24px;
+            }
+
+            .reading .illustration {
+                display: none;
+            }
+
+            .reader iframe {
+                height: 65dvh;
+            }
+
+            .chapter strong {
+                font-size: 16px;
+            }
+        }
+
+        .toolbar button:disabled {
+            opacity: .4;
+            cursor: default
+        }
+
+        .chapter .label {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .reading:not(.expanded) .book {
+            grid-template-columns: 28% 72%
+        }
+
+        .reading .illustration img {
+            height: auto;
+            max-height: 75dvh
+        }
+
+        .expanded .reader iframe {
+            height: calc(100dvh - 205px)
+        }
+
+        @media(max-width:650px) {
+            .reading:not(.expanded) .book {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cover" id="cover">
+        <main class="book">
+            <section class="illustration">
+                <img alt="Illustrated vintage title page: Johanna van Gogh Bonger, A Life of Care, Vision and Legacy"
+                    src="johanna-cover.webp" id="art" />
+            </section>
+            <section class="page">
+                <div class="contents">
+                    <div class="eyebrow">
+                        ❧   CONTENTS   ❧
+                    </div>
+                    <div class="orn">
+                        ──── ❦ ────
+                    </div>
+                    <div id="list">
+                    </div>
+                    <button class="primary" id="start">
+                        ▤   Read the Biography   ›
+                    </button>
+                    <div class="footer">
+                        DAISY'S WONDERLAND LIBRARY
+                    </div>
+                </div>
+                <div class="reader">
+                    <div class="toolbar">
+                        <button id="back">
+                            ‹ Contents
+                        </button>
+                        <button id="expand">
+                            Full page
+                        </button>
+                        <a hidden="" id="separate" rel="noopener" target="_blank">
+                            Open PDF ↗
+                        </a>
+                    </div>
+                    <h2 id="heading">
+                    </h2>
+                    <iframe hidden="" id="pdf" title="Course PDF">
+                    </iframe>
+                    <article id="text">
+                    </article>
+                    <div class="toolbar">
+                        <button id="prev">
+                            ‹ Previous
+                        </button>
+                        <button id="next">
+                            Next ›
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // CUSTOMIZE YOUR COURSE HERE
+        // Put cover image and PDFs beside this HTML file.
+        // Each chapter: title, pdf, page (1-based); optional description or content (HTML).
+        const courseTitle = "Johanna van Gogh-Bonger";
+        const courseSubtitle = "A Life of Care, Vision and Legacy";
+        const coverImage = "johanna-cover.jpg";
+        const startLabel = "Read the Biography";
+
+        const chapters = [
+            { title: "PART I / BEFORE THE VAN GOGHS", pdf: "The_Woman_Behind_Van_Gogh part 1.pdf", page: 1, content: "" },
+            { title: "PART II / A BRIEF HAPPINESS", pdf: "The_Woman_Behind_Van_Gogh part 1.pdf", page: 12, content: "" },
+            { title: "PART III / THE YOUNG WIDOW", pdf: "The_Woman_Behind_Van_Gogh part 1.pdf", page: 20, content: "" },
+            { title: "Part IV / MAKING VINCENT FAMOUS", pdf: "The_Woman_Behind_Van_Gogh part 2.pdf", page: 1, content: "" }
+        ];
+
+        // Everything below works automatically.
+        const $ = id => document.getElementById(id);
+        let current = 0;
+        document.title = `${courseTitle} · Wonderland Library`;
+        $("art").src = coverImage;
+        $("art").alt = `${courseTitle} — ${courseSubtitle}`;
+        $("start").textContent = `▤  ${startLabel}  ›`;
+        const book = $("cover");
+        const expandedClass = "expanded";
+        const fullLabel = "Full page";
+        const bookLabel = "Book view";
+
+        const frame = $("pdf"), separate = $("separate");
+        function showChapter(i) {
+            const c = chapters[i];
+            if (!c) return;
+            current = i;
+            book.classList.add("reading");
+            $("heading").textContent = c.title;
+            frame.hidden = !c.pdf;
+            separate.hidden = !c.pdf;
+            $("text").hidden = !!c.pdf;
+            if (c.pdf) {
+                const url = new URL(c.pdf, location.href);
+                url.searchParams.set("chapter", i + 1);
+                url.hash = `page=${c.page || 1}&view=FitH`;
+                frame.src = separate.href = url.href;
+            } else {
+                frame.removeAttribute("src");
+                separate.removeAttribute("href");
+                $("text").innerHTML = c.content || "<p>PDF coming soon.</p>";
+            }
+            $("prev").disabled = i === 0;
+            $("next").disabled = i === chapters.length - 1;
+            window.scrollTo(0, 0);
+        }
+        chapters.forEach((c, i) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "chapter";
+            const number = document.createElement("span");
+            number.className = "num number";
+            number.textContent = String(i + 1).padStart(2, "0");
+            const label = document.createElement("span");
+            label.className = "label";
+            const title = document.createElement("strong");
+            title.style.fontWeight = "normal";
+            title.textContent = c.title;
+            label.append(title);
+            if (c.description) {
+                const desc = document.createElement("small");
+                desc.textContent = c.description;
+                label.append(desc);
+            }
+            button.append(number, label);
+            button.onclick = () => showChapter(i);
+            $("list").append(button);
+        });
+        $("back").onclick = () => {
+            book.classList.remove("reading", expandedClass);
+            $("expand").textContent = fullLabel;
+            frame.removeAttribute("src");
+        };
+        $("expand").onclick = () => {
+            $("expand").textContent = book.classList.toggle(expandedClass) ? bookLabel : fullLabel;
+        };
+        $("prev").onclick = () => showChapter(current - 1);
+        $("next").onclick = () => showChapter(current + 1);
+        if ($("start")) {
+            $("start").hidden = !chapters.length;
+            $("start").onclick = () => showChapter(0);
+        }
+    </script>
+</body>
+
+</html>

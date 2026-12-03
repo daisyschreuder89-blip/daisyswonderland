@@ -1220,6 +1220,18 @@
             cursor: pointer;
             z-index: 10;
         }
+        .vangogh-hotspot {
+    position: absolute;
+    right: 18%;
+    top: 27%;
+    width: 4%;
+    height: 5%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+}
 
         /* ========================================
    REUSABLE MAGICAL DUST EFFECT
@@ -1431,9 +1443,12 @@
         <button class="LOVEPIG-hotspot breathing-hotspot" type="button" aria-label="How much love💖 today?"></button>
         <button class="planner-hotspot wand-twinkle" type="button" aria-label="Open planner">
         <span class="twinkle-star"> </span>
-       <span class="twinkle-star"></span>
-       <span class="twinkle-star"></span></button>
-        <button class="catgallery-hotspot magical-dust" type="button" aria-label="check out cat photos"></button>
+        <span class="twinkle-star"></span>
+        <span class="twinkle-star"></span></button>
+        <button class="catgallery-hotspot wand-twinkle" type="button" aria-label="check out cat photos">
+        <span class="twinkle-star"> </span>
+        <span class="twinkle-star"></span>
+        <span class="twinkle-star"></span></button>
         <button class="left-cat-hotspot" type="button" aria-label="Make the left cat meow"></button>
         <button class="fireplace-hotspot" type="button" aria-label="Turn fireplace on"></button>
         <button class="bathtub-hotspot" type="button" aria-label="Make bathtub bubbles"></button>
@@ -1443,10 +1458,9 @@
         <span class="shooting-star" aria-hidden="true"></span>
         <button class="computer-hotspot" type="button" aria-label="Start computer"></button>
         <button class="daisy-hotspot wand-twinkle" type="button" aria-label="Open Daisy's Pi">
-            <span class="twinkle-star"> </span>
-       <span class="twinkle-star"></span>
-       <span class="twinkle-star"></span>
-        </button>
+        <span class="twinkle-star"> </span>
+        <span class="twinkle-star"></span>
+        <span class="twinkle-star"></span></button>
         <button class="korean-hotspot magical-dust" type="button" aria-label="Open Korean study"></button>
         <button class="spanish-hotspot magical-dust" type="button" aria-label="Open Spanish study"></button>
         <button class="panama-hotspot breathing-hotspot" type="button" aria-label="Panama Memories"></button>
@@ -1455,15 +1469,12 @@
         <button class="linguistics-hotspot magical-dust" type="button" aria-label="Open course linguistics course"></button>
         <button class="movie-hotspot magical-dust" type="button" aria-label="Open how movies speak course"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
+        <button class="vangogh-hotspot magical-dust" type="button" aria-label="Open Johanna Van Gogh biography"></button>
+
         <div class="cat-eye eye-left"></div>
         <div class="cat-eye eye-right"></div>
-
-
-
-        <div class="chimney-smoke"></div>
-
-
-        <div class="mini-window">
+ <div class="chimney-smoke"></div>
+<div class="mini-window">
             <div class="mini-window-bar">
                 <span class="mini-window-title"></span>
                 <button class="mini-window-close" type="button" aria-label="Close window">×</button>
@@ -1521,6 +1532,7 @@
         const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
         const movieHotspot = document.querySelector(".movie-hotspot");
         const plannerHotspot = document.querySelector(".planner-hotspot");
+        const vangoghHotspot = document.querySelector(".vangogh-hotspot");
 
 
 
@@ -1597,6 +1609,10 @@
         plannerHotspot.addEventListener("click", () => {
             openMiniWindow("planner-website-clean.html", "Planner");
         });
+
+       vangoghHotspot.addEventListener("click", () => {
+    openMiniWindow("johanna.html", "Course Library");
+});
 
         //*computer**//
         const computer = document.querySelector(".computer-hotspot");
