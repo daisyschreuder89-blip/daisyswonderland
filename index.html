@@ -1196,17 +1196,30 @@
         }
 
         .movie-hotspot {
-    position: absolute;
-    left: 46.5%;
-    top: 45%;
-    width: 8%;
-    height: 2%;
-border: none;
-    background: transparent;
-padding: 0;
-    cursor: pointer;
-    z-index: 10;
-}
+            position: absolute;
+            left: 46.5%;
+            top: 45%;
+            width: 8%;
+            height: 2%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .planner-hotspot {
+            position: absolute;
+            left: 35.5%;
+            top: 14.5%;
+            width: 1.5%;
+            height: 1.5%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
 
         /* ========================================
    REUSABLE MAGICAL DUST EFFECT
@@ -1303,6 +1316,106 @@ padding: 0;
                 animation: none !important;
             }
         }
+
+
+        /* ========================================
+   WAND TWINKLE — REUSABLE HOTSPOT EFFECT
+   ======================================== */
+
+        .wand-twinkle {
+            isolation: isolate;
+        }
+
+        .wand-twinkle .twinkle-star {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: var(--size);
+            height: var(--size);
+            background: #ffe7ae;
+
+            clip-path: polygon(50% 0%, 59% 40%, 100% 50%, 59% 60%,
+                    50% 100%, 41% 60%, 0% 50%, 41% 40%);
+
+            filter: drop-shadow(0 0 4px #ffe6a8);
+            opacity: 0;
+            pointer-events: none;
+
+            transform: translate(var(--x), var(--y)) scale(.25) rotate(-25deg);
+
+           animation: none;
+        }
+
+        /* Three stars, appearing one after another */
+
+        .wand-twinkle .twinkle-star:nth-child(1) {
+            --size: 22px;
+            --x: -15px;
+            --y: -15px;
+            --delay: 0s;
+        }
+
+        .wand-twinkle .twinkle-star:nth-child(2) {
+            --size: 13px;
+            --x: 34px;
+            --y: -36px;
+            --delay: .48s;
+        }
+
+        .wand-twinkle .twinkle-star:nth-child(3) {
+            --size: 16px;
+            --x: 21px;
+            --y: 25px;
+            --delay: .95s;
+        }
+
+        
+
+/* Gentle twinkle only when hovering */
+
+.wand-twinkle:hover .twinkle-star,
+.wand-twinkle:focus-visible .twinkle-star {
+    animation: wand-shimmer 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+        @keyframes wand-shimmer {
+
+            0%,
+            7%,
+            24%,
+            100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(.25) rotate(-25deg);
+            }
+
+            12% {
+                opacity: .93;
+                transform: translate(var(--x), var(--y)) scale(1.06) rotate(0deg);
+            }
+
+            17% {
+                opacity: .62;
+                transform: translate(var(--x), var(--y)) scale(.72) rotate(12deg);
+            }
+
+            20% {
+                opacity: .95;
+                transform: translate(var(--x), var(--y)) scale(.95) rotate(15deg);
+            }
+        }
+
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            .wand-twinkle .twinkle-star {
+                animation: none;
+                opacity: .75;
+                transform: translate(var(--x), var(--y)) scale(.75);
+            }
+        }
+
     </style>
 </head>
 
@@ -1316,6 +1429,10 @@ padding: 0;
         <button class="globe-hotspot breathing-hotspot" type="button" aria-label="Open Qingdao time"></button>
         <button class="weather-hotspot breathing-hotspot" href="weather.html" aria-label="Should I go out?"></button>
         <button class="LOVEPIG-hotspot breathing-hotspot" type="button" aria-label="How much love💖 today?"></button>
+        <button class="planner-hotspot wand-twinkle" type="button" aria-label="Open planner">
+        <span class="twinkle-star"> </span>
+       <span class="twinkle-star"></span>
+       <span class="twinkle-star"></span></button>
         <button class="catgallery-hotspot magical-dust" type="button" aria-label="check out cat photos"></button>
         <button class="left-cat-hotspot" type="button" aria-label="Make the left cat meow"></button>
         <button class="fireplace-hotspot" type="button" aria-label="Turn fireplace on"></button>
@@ -1325,7 +1442,11 @@ padding: 0;
         <button class="washer-hotspot" type="button" aria-label="Turn on washer"></button>
         <span class="shooting-star" aria-hidden="true"></span>
         <button class="computer-hotspot" type="button" aria-label="Start computer"></button>
-        <button class="daisy-hotspot magical-dust" type="button" aria-label="Open Daisy's Pi"></button>
+        <button class="daisy-hotspot wand-twinkle" type="button" aria-label="Open Daisy's Pi">
+            <span class="twinkle-star"> </span>
+       <span class="twinkle-star"></span>
+       <span class="twinkle-star"></span>
+        </button>
         <button class="korean-hotspot magical-dust" type="button" aria-label="Open Korean study"></button>
         <button class="spanish-hotspot magical-dust" type="button" aria-label="Open Spanish study"></button>
         <button class="panama-hotspot breathing-hotspot" type="button" aria-label="Panama Memories"></button>
@@ -1399,6 +1520,7 @@ padding: 0;
         const philosophyHotspot = document.querySelector(".philosophy-hotspot");
         const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
         const movieHotspot = document.querySelector(".movie-hotspot");
+        const plannerHotspot = document.querySelector(".planner-hotspot");
 
 
 
@@ -1467,10 +1589,14 @@ padding: 0;
         linguisticsHotspot.addEventListener("click", () => {
             openMiniWindow("linguistics.html", "Course Library");
         });
-        
-movieHotspot.addEventListener("click", () => {
-    openMiniWindow("movie.html", "Course Library");
-});
+
+        movieHotspot.addEventListener("click", () => {
+            openMiniWindow("movie.html", "Course Library");
+        });
+
+        plannerHotspot.addEventListener("click", () => {
+            openMiniWindow("planner-website-clean.html", "Planner");
+        });
 
         //*computer**//
         const computer = document.querySelector(".computer-hotspot");
