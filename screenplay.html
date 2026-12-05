@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vintage Course Book · Wonderland Library</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { --ink:#38372f; --muted:#77796b; --sage:#8f9b7d; --sage2:#aeb79b; --paper:#f7f2e6; --paper2:#efe8d8; --line:#cfc7b4; }
+    html, body { margin:0; min-height:100%; }
+    body { min-height:100dvh; padding:24px; background:radial-gradient(circle at 50% 25%,#ddd7c9 0,#bbb5a8 58%,#918c82 100%); color:var(--ink); font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; }
+    .book-cover { max-width:1200px; height:calc(100dvh - 48px); min-height:440px; margin:auto; padding:16px; background:#747968; border-radius:16px; box-shadow:0 28px 65px #29271f66,0 0 0 2px #64695a inset; }
+    .book { height:100%; display:grid; grid-template-columns:minmax(225px,34%) minmax(0,1fr); overflow:hidden; border-radius:5px; background:var(--paper); box-shadow:0 5px 20px #2f302755 inset; }
+    .left-page { position:relative; min-height:0; padding:42px 28px 24px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#aeb79b transparent; background:linear-gradient(90deg,var(--paper2),var(--paper) 7%,var(--paper) 90%,#e8e1d1 96%,#c8bfad); border-right:1px solid #bcb39f55; }
+    .left-page::before,.left-page::after { position:absolute; color:#8e9b7d; opacity:.68; font:36px Georgia,serif; pointer-events:none; line-height:1; }
+    .left-page::before { content:"❧"; top:10px; left:12px; transform:rotate(-28deg); }
+    .left-page::after { content:"☘"; top:10px; right:12px; transform:rotate(32deg); }
+    .eyebrow { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-align:center; }
+    h1 { font-family:"Segoe Script","Lucida Handwriting","Brush Script MT",cursive; font-weight:400; color:#5f6853; font-size:clamp(25px,3vw,38px); line-height:1.15; margin:22px 0 8px; text-align:center; transform:rotate(-1deg); }
+    .subtitle { text-align:center; font-size:14px; letter-spacing:.04em; color:#77766c; }
+    .ornament { display:flex; align-items:center; justify-content:center; gap:12px; margin:22px auto; color:var(--sage); font-size:24px; }
+    .ornament::before,.ornament::after { content:""; width:70px; height:1px; background:#aab198; }
+    .contents-heading { text-align:center; font-family:"Segoe Script","Lucida Handwriting","Brush Script MT",cursive; font-size:23px; color:#606955; margin:5px 0 17px; }
+    .chapters { min-height:0; }
+    .chapter { width:100%; display:flex; align-items:baseline; gap:8px; padding:11px 4px; border:0; background:none; color:var(--ink); text-align:left; font:italic 15px/1.45 "Palatino Linotype",Palatino,Georgia,serif; cursor:pointer; transition:transform .15s,color .15s; }
+    .chapter span:first-child { flex:0 1 auto; min-width:0; }
+    .chapter::after { content:""; flex:1 1 12px; min-width:5px; border-bottom:1px dotted #aaa491; order:1; }
+    .chapter-number { order:2; flex:none; color:#7b7d70; font-size:12px; font-style:normal; }
+    .chapter:hover { color:#687259; transform:translateX(3px); }
+    .chapter.active { color:#59614e; background:#aeb79b26; box-shadow:inset 2px 0 #8f9b7d; font-weight:bold; }
+    .footer-note { margin:24px 0 0; text-align:center; color:#969284; font-size:11px; }
+    .right-page { display:flex; flex-direction:column; min-width:0; min-height:0; background:linear-gradient(90deg,#e8e1d1,var(--paper) 4%,var(--paper)); }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:14px 18px; border-bottom:1px solid #d4cdbd; }
+    .current-title { font-size:15px; font-style:italic; color:#59614e; }
+    .actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .actions button,.actions a { display:inline-block; padding:7px 10px; border:1px solid #cfc7b4; border-radius:4px; background:transparent; color:#747b65; font:13px "Palatino Linotype",Palatino,Georgia,serif; text-decoration:none; cursor:pointer; }
+    .actions button:hover,.actions a:hover { color:#3e4937; background:#aeb79b26; }
+    button:focus-visible,a:focus-visible { outline:2px solid #747b65; outline-offset:2px; }
+    .reader { flex:1; min-height:0; padding:8px 8px 8px 12px; background:transparent; }
+    .reader iframe { display:block; width:100%; height:100%; border:0; }
+    .empty { display:none; height:100%; padding:40px; place-items:center; text-align:center; color:var(--muted); line-height:1.7; }
+    body.full-view { padding:0; background:var(--paper); }
+    body.full-view .book-cover { max-width:none; height:100dvh; min-height:0; padding:0; border-radius:0; box-shadow:none; }
+    body.full-view .book { display:block; border-radius:0; box-shadow:none; }
+    body.full-view .left-page { display:none; }
+    body.full-view .right-page { height:100%; }
+    body.full-view .reader { padding:0; }
+    @media(max-width:700px) {
+      body { padding:6px; }
+      .book-cover { height:calc(100dvh - 12px); padding:8px; border-radius:10px; }
+      .book { grid-template-columns:minmax(115px,36%) minmax(0,1fr); }
+      .left-page { padding:30px 10px 12px; }
+      .left-page::before,.left-page::after { font-size:24px; top:5px; }
+      .eyebrow { font-size:8px; letter-spacing:.1em; }
+      h1 { font-size:clamp(15px,3.1vw,24px); margin:12px 0 6px; }
+      .subtitle { font-size:12px; }
+      .ornament { margin:10px auto; gap:6px; }
+      .contents-heading { font-size:16px; margin-bottom:10px; }
+      .chapter { font-size:12px; padding:9px 2px; gap:4px; }
+      .chapter-number { font-size:10px; }
+      .toolbar { padding:8px; }
+      .current-title { font-size:12px; }
+      .actions button,.actions a { font-size:11px; padding:5px 6px; }
+      .reader { padding:3px; }
+    }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important; } }
+  </style>
+</head>
+
+<body>
+  <div class="book-cover">
+    <main class="book">
+      <aside class="left-page" aria-label="Course table of contents">
+        <div class="eyebrow">Daisy's Wonderland Library</div>
+        <h1 id="course-title">My Course</h1>
+        <div class="subtitle" id="course-subtitle">A collection of study guides</div>
+        <div class="ornament" aria-hidden="true">❦</div>
+        <div class="contents-heading">Contents · 目录</div>
+        <nav class="chapters" id="chapter-list" aria-label="Chapters"></nav>
+        <p class="footer-note">A little library of learning</p>
+      </aside>
+
+      <section class="right-page" aria-label="PDF reader">
+        <div class="toolbar">
+          <span class="current-title" id="current-title">Select a chapter</span>
+          <div class="actions">
+            <button id="full-page" type="button">Full-page view</button>
+            <a id="open-pdf" href="#" target="_blank" rel="noopener">Open PDF ↗</a>
+          </div>
+        </div>
+        <div class="reader">
+          <iframe id="pdf-reader" title="Course PDF reader"></iframe>
+          <div class="empty" id="empty-message">Add your PDF filenames to the chapters list to begin.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =======================================================
+       CUSTOMIZE YOUR COURSE HERE
+       1. Change the title and subtitle.
+       2. Put PDF files in the same folder as this HTML file.
+       3. Add one entry per module/chapter below.
+       4. "page" is the starting PDF page (counting from 1).
+       Multiple entries can point to the SAME PDF.
+       ======================================================= */
+
+    const courseTitle = "Screenplay Structure Handbook";
+    const courseSubtitle = "剧本结构 · How Writers Build a Complete Movie ";
+
+    const chapters = [
+      { title: "Module 0 · Foundations", pdf: "screenplay 0-1-2-3-4.pdf", page: 1 },
+      { title: "Module 1 · Three-Act Architecture", pdf: "screenplay 0-1-2-3-4.pdf", page: 4 },
+      { title: "Module 2 · Sturcture Toolkits", pdf: "screenplay 0-1-2-3-4.pdf", page: 6 },
+      { title: "Module 3 · Sequences Construsction", pdf: "screenplay 0-1-2-3-4.pdf", page: 9 },
+      { title: "Module 4 · Pratical Construction", pdf: "screenplay 0-1-2-3-4.pdf", page: 11 },
+      { title: "Module 5 · Narrative Momentum", pdf: "screenplay 5-6-7-8-9.pdf", page: 1 },
+      { title: "Module 6 · Connecting Scenes", pdf: "screenplay 5-6-7-8-9.pdf", page: 7 },
+      { title: "Module 7 · Structure Diagnosis", pdf: "screenplay 5-6-7-8-9.pdf", page: 9 },
+      { title: "Module 8 · Alternative Deisgns", pdf: "screenplay 5-6-7-8-9.pdf", page: 13 },
+      { title: "Module 9 · Complete Film Analysis", pdf: "screenplay 5-6-7-8-9.pdf", page: 15 },
+  ];
+
+    /* Everything below works automatically. */
+    const list = document.getElementById("chapter-list");
+    const reader = document.getElementById("pdf-reader");
+    const openPdf = document.getElementById("open-pdf");
+    const currentTitle = document.getElementById("current-title");
+    const fullPageButton = document.getElementById("full-page");
+
+    document.getElementById("course-title").textContent = courseTitle;
+    document.getElementById("course-subtitle").textContent = courseSubtitle;
+    document.title = `${courseTitle} · Wonderland Library`;
+
+    function showChapter(index) {
+      const chapter = chapters[index];
+      if (!chapter) return;
+
+      // Query string forces Chrome's built-in PDF viewer to navigate reliably.
+      const separator = chapter.pdf.includes("?") ? "&" : "?";
+      const url = `${chapter.pdf}${separator}chapter=${index + 1}#page=${chapter.page}&view=FitH`;
+
+      reader.src = url;
+      openPdf.href = url;
+      currentTitle.textContent = chapter.title;
+
+      list.querySelectorAll(".chapter").forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+        if (i === index) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function toRoman(n) {
+      const symbols = [
+        [1000, "M"],
+        [900, "CM"],
+        [500, "D"],
+        [400, "CD"],
+        [100, "C"],
+        [90, "XC"],
+        [50, "L"],
+        [40, "XL"],
+        [10, "X"],
+        [9, "IX"],
+        [5, "V"],
+        [4, "IV"],
+        [1, "I"]
+      ];
+      let result = "";
+      for (const [value, symbol] of symbols) {
+        while (n >= value) {
+          result += symbol;
+          n -= value;
+        }
+      }
+      return result;
+    }
+    chapters.forEach((chapter, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chapter";
+      const name = document.createElement("span");
+      name.textContent = chapter.title;
+      const number = document.createElement("span");
+      number.className = "chapter-number";
+      number.textContent = toRoman(index + 1);
+      button.append(name, number);
+      button.addEventListener("click", () => showChapter(index));
+      list.appendChild(button);
+    });
+
+    fullPageButton.addEventListener("click", () => {
+      const isFull = document.body.classList.toggle("full-view");
+      fullPageButton.textContent = isFull ? "Show book" : "Full-page view";
+    });
+
+    if (chapters.length > 0) {
+      showChapter(0);
+    } else {
+      reader.style.display = "none";
+      document.getElementById("empty-message").style.display = "grid";
+      openPdf.style.display = "none";
+    }
+  </script>
+</body>
+
+</html>

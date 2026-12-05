@@ -1247,6 +1247,19 @@
             z-index: 10;
         }
 
+        .screenplay-hotspot {
+            position: absolute;
+            left: 57%;
+            top: 46%;
+            width: 4%;
+            height: 6%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
         /* ========================================
    REUSABLE MAGICAL DUST EFFECT
    ======================================== */
@@ -1484,6 +1497,7 @@
         <button class="movie-hotspot magical-dust" type="button" aria-label="Open how movies speak course"></button>
         <button class="screenwriting-hotspot magical-dust" type="button"
             aria-label="Open screen writing course"></button>
+        <button class="screenplay-hotspot magical-dust" type="button" aria-label="Open course library"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
         <button class="vangogh-hotspot magical-dust" type="button"
             aria-label="Open Johanna Van Gogh biography"></button>
@@ -1549,6 +1563,7 @@
         const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
         const movieHotspot = document.querySelector(".movie-hotspot");
         const screenwritingHotspot = document.querySelector(".screenwriting-hotspot");
+        const screenplayHotspot = document.querySelector(".screenplay-hotspot");
         const plannerHotspot = document.querySelector(".planner-hotspot");
         const vangoghHotspot = document.querySelector(".vangogh-hotspot");
 
@@ -1624,6 +1639,14 @@
             openMiniWindow("movie.html", "Course Library");
         });
 
+        screenwritingHotspot.addEventListener("click", () => {
+            openMiniWindow("screenwriting.html", "Course Library");
+        });
+
+        screenplayHotspot.addEventListener("click", () => {
+            openMiniWindow("screenplay.html", "Course Library");
+        });
+
         plannerHotspot.addEventListener("click", () => {
             openMiniWindow("planner-website-clean.html", "Planner");
         });
@@ -1632,9 +1655,7 @@
             openMiniWindow("johanna.html", "Course Library");
         });
 
-        screenwritingHotspot.addEventListener("click", () => {
-            openMiniWindow("screenwriting.html", "Course Library");
-        });
+
 
         //*computer**//
         const computer = document.querySelector(".computer-hotspot");
