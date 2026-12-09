@@ -1853,7 +1853,25 @@
         spanish.addEventListener("click", () => {
             openMiniWindow("spanish.html", "Spanish Study");
         });
+
+
     </script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script>
+        if (localStorage.getItem("excludeAnalytics") !== "true") {
+            const script = document.createElement("script");
+
+            script.type = "module";
+            script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+
+            script.setAttribute("data-cf-beacon",
+                '{"token": "e25b6f8623334e568f88a510dd055452"}');
+
+            document.head.appendChild(script);
+        }
+    </script>
+    <!-- End Cloudflare Web Analytics -->
 
 </body>
 
