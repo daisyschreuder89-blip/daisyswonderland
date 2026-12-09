@@ -1859,6 +1859,10 @@
 
     <!-- Cloudflare Web Analytics -->
     <script>
+        if (new URLSearchParams(window.location.search).has("owner")) {
+            localStorage.setItem("excludeAnalytics", "true");
+        }
+
         if (localStorage.getItem("excludeAnalytics") !== "true") {
             const script = document.createElement("script");
 
