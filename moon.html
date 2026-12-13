@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,9 +17,11 @@
       --line: rgba(255, 255, 255, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    
+
 
     body {
       margin: 0;
@@ -43,8 +46,8 @@
       pointer-events: none;
       content: "";
       background-image:
-        radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.3px),
-        radial-gradient(circle, rgba(255,255,255,.45) 1px, transparent 1.2px);
+        radial-gradient(circle, rgba(255, 255, 255, .8) 1px, transparent 1.3px),
+        radial-gradient(circle, rgba(255, 255, 255, .45) 1px, transparent 1.2px);
       background-position: 0 0, 42px 67px;
       background-size: 125px 125px, 170px 170px;
       opacity: .35;
@@ -256,12 +259,12 @@
       gap: 16px;
       padding: 18px;
       border-top: 1px solid var(--line);
-      background: rgba(255,255,255,.025);
+      background: rgba(255, 255, 255, .025);
     }
 
     .story-card {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,.05);
+      background: rgba(255, 255, 255, .05);
       border-radius: 20px;
       padding: 22px;
     }
@@ -296,7 +299,7 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 18px;
-      background: rgba(255,255,255,.045);
+      background: rgba(255, 255, 255, .045);
     }
 
     .birthday-name {
@@ -373,16 +376,18 @@
     button {
       border: 1px solid var(--line);
       color: var(--text);
-      background: rgba(255,255,255,.06);
+      background: rgba(255, 255, 255, .06);
       border-radius: 999px;
       padding: 8px 13px;
       font: inherit;
       cursor: pointer;
     }
 
-    button:hover { background: rgba(255,255,255,.11); }
+    button:hover {
+      background: rgba(255, 255, 255, .11);
+    }
 
-   
+
 
     .error {
       display: none;
@@ -396,15 +401,36 @@
     }
 
     @media (max-width: 720px) {
-      body { padding: 14px; }
-      header { align-items: flex-start; }
-      .date { font-size: .8rem; }
-      .hero { grid-template-columns: 1fr; }
-      .moon-section { border-right: 0; border-bottom: 1px solid var(--line); padding: 34px 20px; }
-      .details { padding: 28px 20px; }
-      .birthday-grid { grid-template-columns: 1fr; }
-    }
+      body {
+        padding: 14px;
+      }
 
+      header {
+        align-items: flex-start;
+      }
+
+      .date {
+        font-size: .8rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .moon-section {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 34px 20px;
+      }
+
+      .details {
+        padding: 28px 20px;
+      }
+
+      .birthday-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -424,7 +450,8 @@
       <div class="hero">
         <div class="moon-section">
           <div class="moon-wrap">
-            <div class="moon" id="moon"><canvas id="moonCanvas" width="520" height="520" aria-label="Realistic Moon phase"></canvas></div>
+            <div class="moon" id="moon"><canvas id="moonCanvas" width="520" height="520"
+                aria-label="Realistic Moon phase"></canvas></div>
             <div class="phase-name" id="phaseName">Loading moon…</div>
             <div class="illumination" id="illumination">Please wait</div>
             <div class="phase-explanation" id="phaseExplanation">
@@ -443,7 +470,7 @@
             <article class="time-card">
               <div class="icon">🌙↗</div>
               <div class="label bilingual-label">Moonrise<span class="zh">月出</span></div>
-  
+
               <div class="value" id="moonrise">—</div>
             </article>
 
@@ -473,27 +500,29 @@
             <div class="birthday-card">
               <div class="birthday-name">🌸 Daisy</div>
               <div class="birthday-date" id="daisyBirthdayDate">Add birthday in settings below</div>
-              <div class="birthday-moon-icon"><canvas id="daisyBirthdayMoon" width="220" height="220" aria-label="Daisy birthday moon"></canvas></div>
+              <div class="birthday-moon-icon"><canvas id="daisyBirthdayMoon" width="220" height="220"
+                  aria-label="Daisy birthday moon"></canvas></div>
               <div class="birthday-phase" id="daisyBirthdayPhase">Birthday moon</div>
             </div>
 
             <div class="birthday-card">
               <div class="birthday-name">🌙 Dustin</div>
               <div class="birthday-date" id="dustinBirthdayDate">Add birthday in settings below</div>
-              <div class="birthday-moon-icon"><canvas id="dustinBirthdayMoon" width="220" height="220" aria-label="Dustin birthday moon"></canvas></div>
+              <div class="birthday-moon-icon"><canvas id="dustinBirthdayMoon" width="220" height="220"
+                  aria-label="Dustin birthday moon"></canvas></div>
               <div class="birthday-phase" id="dustinBirthdayPhase">Birthday moon</div>
             </div>
           </div>
         </article>
 
-       
+
 
         <div class="closing-line">
           🌙 See you tomorrow night.
         </div>
       </section>
 
-      
+
 
 
       <footer>
@@ -505,14 +534,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
   <script>
-    // ============================================================
-    // 1. PASTE YOUR WEATHERAPI.COM KEY BETWEEN THE QUOTATION MARKS
-    // ============================================================
-    const API_KEY = "68647780604f4a02b9635004261207";
+  
 
-    // You can later change this to another city or postal code.
-    const LOCATION = "Nanaimo, BC";
-    const API_URL = "https://api.weatherapi.com/v1/astronomy.json";
+    const API_URL = "https://moon-api.daisyschreuder89.workers.dev";
 
     let astronomyData = null;
     let astronomyDate = null;
@@ -537,7 +561,7 @@
 
       const values = Object.fromEntries(
         parts.filter(part => part.type !== "literal")
-             .map(part => [part.type, part.value])
+          .map(part => [part.type, part.value])
       );
 
       return `${values.year}-${values.month}-${values.day}`;
@@ -847,26 +871,14 @@
       const errorBox = $("errorBox");
       errorBox.style.display = "none";
 
-      if (!API_KEY || API_KEY === "PASTE_YOUR_API_KEY_HERE") {
-        errorBox.innerHTML =
-          "<strong>Add your API key first.</strong><br>Open this file in VS Code and paste your WeatherAPI key into the API_KEY line near the bottom.";
-        errorBox.style.display = "block";
-        $("phaseName").textContent = "API key needed";
-        $("illumination").textContent = "Your page design is ready";
-        return;
-      }
 
       $("refreshButton").disabled = true;
       $("refreshButton").textContent = "Loading…";
 
       try {
         const date = localDateString();
-        const url =
-          `${API_URL}?key=${encodeURIComponent(API_KEY)}` +
-          `&q=${encodeURIComponent(LOCATION)}` +
-          `&dt=${date}`;
 
-        const response = await fetch(url);
+        const response = await fetch(API_URL);
         const data = await response.json();
 
         if (!response.ok || data.error) {
@@ -935,4 +947,5 @@
     setInterval(loadMoonData, 6 * 60 * 60 * 1000);
   </script>
 </body>
+
 </html>
