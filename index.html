@@ -1182,6 +1182,19 @@
             z-index: 10;
         }
 
+        .psychology-hotspot {
+            position: absolute;
+            left: 34%;
+            top: 27%;
+            width: 2.5%;
+            height: 7%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
         .linguistics-hotspot {
             position: absolute;
             left: 45%;
@@ -1492,6 +1505,7 @@
         <button class="panama-hotspot breathing-hotspot" type="button" aria-label="Panama Memories"></button>
         <button class="law-hotspot magical-dust" type="button" aria-label="Open law course"></button>
         <button class="philosophy-hotspot magical-dust" type="button" aria-label="Open philosophy course"></button>
+        <button class="psychology-hotspot magical-dust" type="button" aria-label="Open psychology course"></button>
         <button class="linguistics-hotspot magical-dust" type="button"
             aria-label="Open course linguistics course"></button>
         <button class="movie-hotspot magical-dust" type="button" aria-label="Open how movies speak course"></button>
@@ -1560,6 +1574,7 @@
         const domHotspot = document.querySelector(".dom-hotspot");
         const lawHotspot = document.querySelector(".law-hotspot");
         const philosophyHotspot = document.querySelector(".philosophy-hotspot");
+        const psychologyHotspot = document.querySelector(".psychology-hotspot");
         const linguisticsHotspot = document.querySelector(".linguistics-hotspot");
         const movieHotspot = document.querySelector(".movie-hotspot");
         const screenwritingHotspot = document.querySelector(".screenwriting-hotspot");
@@ -1629,6 +1644,10 @@
 
         philosophyHotspot.addEventListener("click", () => {
             openMiniWindow("philosophy.html", "Course Library");
+        });
+
+        psychologyHotspot.addEventListener("click", () => {
+            openMiniWindow("psychology.html", "Course Library");
         });
 
         linguisticsHotspot.addEventListener("click", () => {
