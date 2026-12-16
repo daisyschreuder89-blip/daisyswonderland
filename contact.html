@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Letter to Daisy</title>
+    <style>
+        :root {
+            --paper: #eee0c4;
+            --ink: #62442f;
+            --muted: #80684e;
+            --line: #bba17b;
+            --wax: #873e35;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: #30251d;
+            color: var(--ink);
+            font-family: Georgia, 'Times New Roman', serif;
+            display: grid;
+            place-items: center;
+        }
+
+        .letter {
+            width: min(100%, 480px);
+            padding: 30px 28px 24px;
+            background:
+                radial-gradient(ellipse at center, #f5ead4, transparent 95%),
+                var(--paper);
+            border: 1px solid #a68a62;
+            outline: 1px solid #bca47e;
+            outline-offset: -8px;
+            box-shadow: 0 8px 24px #160e0966;
+        }
+
+        header { text-align: center; }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        h1 {
+            font-size: clamp(25px, 6vw, 34px);
+            font-weight: normal;
+            font-style: italic;
+            margin: 12px 0;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            margin: 0 25px 22px;
+        }
+
+        .ornament::before, .ornament::after {
+            content: '';
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        p { font-size: 15px; line-height: 1.6; }
+        .greeting { font-style: italic; font-size: 18px; margin-bottom: 5px; }
+        .intro { margin-top: 0; margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin: 14px 0 5px;
+        }
+
+        label span { color: var(--muted); font-size: 11px; }
+
+        input, textarea {
+            width: 100%;
+            color: var(--ink);
+            font: 16px Georgia, serif;
+            background: #fff9ed55;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            padding: 9px 10px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #98764c;
+            outline-offset: 2px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #947d62;
+            font-style: italic;
+        }
+
+        textarea {
+            min-height: 144px;
+            resize: vertical;
+            line-height: 27px;
+            background: repeating-linear-gradient(
+                to bottom, #fff9ed55 0, #fff9ed55 26px,
+                #bba17b55 26px, #bba17b55 27px
+            );
+            background-origin: content-box;
+        }
+
+        .count { text-align: right; font-size: 11px; color: var(--muted); margin-top: 5px; }
+        .note { font-size: 12px; color: var(--muted); text-align: center; }
+
+        .send-button {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            margin: 18px auto 0;
+            border: none;
+            background: transparent;
+            color: var(--ink);
+            font: 15px Georgia, serif;
+            cursor: pointer;
+        }
+
+        .seal {
+            width: 64px;
+            height: 64px;
+            display: block;
+            filter: drop-shadow(1px 3px 2px #523a2933);
+            transition: transform .2s;
+        }
+
+        .send-button:hover .seal { transform: scale(1.08) rotate(-5deg); }
+        .send-button:focus-visible { outline: 2px solid var(--wax); outline-offset: 5px; }
+        .send-button:disabled { opacity: .6; cursor: wait; }
+        .note a { color: inherit; }
+        .status { text-align: center; font-size: 13px; color: var(--wax); }
+
+        @media (max-width: 420px) {
+            body { padding: 10px; }
+            .letter { padding: 24px 19px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .seal { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="letter">
+        <header>
+            <div class="eyebrow">Daisy's Wonderland</div>
+            <h1>A Little Letter</h1>
+            <div class="ornament" aria-hidden="true">◆</div>
+        </header>
+
+        <p class="greeting">Dear visitor,</p>
+        <p class="intro">If you've stumbled upon this little corner of my Wonderland, you're welcome to leave me a letter.</p>
+
+        <form id="letterForm" method="post">
+            <label for="name">From <span>(optional)</span></label>
+            <input id="name" name="name" maxlength="80" placeholder="Your name" autocomplete="name">
+
+            <label for="email">Return address <span>(optional)</span></label>
+            <input id="email" name="email" type="email" maxlength="254" placeholder="Your email" autocomplete="email">
+
+            <label for="message">Your letter</label>
+            <textarea id="message" name="message" required maxlength="1000" placeholder="Dear Daisy..."></textarea>
+            <div class="count" id="characterCount">0 / 1000</div>
+
+            <p class="note">A little kindness goes a long way. Please leave links out of your letter.</p>
+
+            <div id="visitorVerification"></div>
+
+            <button class="send-button" type="submit">
+                <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 3 Q42 1 46 10 Q59 11 57 23 Q65 32 57 42 Q58 55 46 56 Q35 65 25 58 Q12 62 9 49 Q0 42 6 30 Q0 17 14 12 Q19 1 32 3Z"
+                          fill="#813f35"/>
+                    <circle cx="32" cy="32" r="22" fill="none"
+                            stroke="#a75a4b" stroke-width="2"/>
+                    <text x="32" y="41" text-anchor="middle"
+                          font-size="29" font-style="italic"
+                          font-family="Georgia" fill="#dfaf96">D</text>
+                </svg>
+                <span>Seal &amp; Send</span>
+            </button>
+            <p class="status" id="status" role="status"></p>
+            <p class="note">Privacy: Your letter and any contact details you provide are sent to Daisy by email. This form uses Cloudflare Turnstile for bot protection. See the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Turnstile Privacy Addendum</a>.</p>
+        </form>
+    </main>
+
+    <script>
+        const CONTACT_API = "https://contact-api.daisyschreuder89.workers.dev";
+        const SITE_KEY = "0x4AAAAAAGzFsVDLOFW6XiYJ";
+
+        const letterForm = document.querySelector('#letterForm');
+        const message = document.querySelector('#message');
+        const characterCount = document.querySelector('#characterCount');
+        const statusText = document.querySelector('#status');
+        const sendButton = document.querySelector('.send-button');
+
+        let widgetId = null;
+        let pendingLetter = null;
+        let sending = false;
+
+        // 1. Keep the original character counter.
+        message.addEventListener('input', () => {
+            characterCount.textContent = `${message.value.length} / 1000`;
+        });
+
+        // 2. Prepare invisible visitor verification.
+        function onTurnstileLoad() {
+            widgetId = turnstile.render('#visitorVerification', {
+                sitekey: SITE_KEY,
+                action: 'contact',
+                execution: 'execute',
+                retry: 'never',
+                callback: sendLetter,
+                'error-callback': verificationFailed,
+                'timeout-callback': verificationFailed,
+                'expired-callback': verificationFailed,
+                'unsupported-callback': verificationFailed
+            });
+        }
+
+        function verificationFailed() {
+            if (!pendingLetter || sending) return;
+            statusText.textContent = 'Your letter could not be verified. Please try again.';
+            finishAttempt();
+        }
+
+        function finishAttempt() {
+            pendingLetter = null;
+            sending = false;
+            sendButton.disabled = false;
+            if (widgetId !== null) {
+                turnstile.reset(widgetId);
+            }
+        }
+
+        // 3. Clicking the wax seal starts a fresh verification.
+        letterForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (pendingLetter || sending) return;
+
+            if (widgetId === null) {
+                statusText.textContent = 'The post office is not ready. Please reload and try again.';
+                return;
+            }
+
+            pendingLetter = {
+                name: document.querySelector('#name').value.trim(),
+                email: document.querySelector('#email').value.trim(),
+                message: message.value.trim()
+            };
+
+            sendButton.disabled = true;
+            statusText.textContent = 'Preparing your letter…';
+
+            try {
+                turnstile.execute(widgetId);
+            } catch (error) {
+                verificationFailed();
+            }
+        });
+
+        // 4. Send only after Turnstile supplies a fresh token.
+        async function sendLetter(token) {
+            if (!pendingLetter || sending) return;
+            sending = true;
+            statusText.textContent = 'Sending your letter…';
+
+            try {
+                const response = await fetch(CONTACT_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...pendingLetter, token })
+                });
+
+                const result = await response.json();
+                statusText.textContent = result.message || 'The post office is temporarily unavailable.';
+
+                if (response.ok && result.success === true) {
+                    letterForm.reset();
+                    characterCount.textContent = '0 / 1000';
+                }
+            } catch (error) {
+                statusText.textContent = 'Delivery could not be confirmed. Please try again later.';
+            } finally {
+                finishAttempt();
+            }
+        }
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&amp;render=explicit" async defer></script>
+</body>
+</html>
