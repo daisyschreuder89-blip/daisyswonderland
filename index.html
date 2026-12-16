@@ -1293,8 +1293,8 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 24px;
-            height: 18px;
+            width: clamp(10px, 1.5vw, 24px);
+            aspect-ratio: 4 / 3;
 
             background: url("envelope.svg") center / contain no-repeat;
 
@@ -1304,11 +1304,11 @@
 
         @keyframes envelopeOrbit {
             from {
-                transform: translate(-50%, -50%) rotate(0deg) translateX(28px) rotate(0deg);
+                transform: translate(-50%, -50%) rotate(0deg) translateX(clamp(12px, 2vw, 28px)) rotate(0deg);
             }
 
             to {
-                transform: translate(-50%, -50%) rotate(360deg) translateX(28px) rotate(-360deg);
+                transform: translate(-50%, -50%) rotate(360deg) translateX(clamp(12px, 2vw, 28px)) rotate(-360deg);
             }
         }
 
