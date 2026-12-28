@@ -1273,6 +1273,19 @@
             z-index: 10;
         }
 
+        .buddhism-hotspot {
+            position: absolute;
+            right: 38%;
+            top: 36%;
+            width: 8%;
+            height: 3%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
         .contact-hotspot {
             position: absolute;
             left: 21%;
@@ -1545,15 +1558,14 @@
         <button class="law-hotspot magical-dust" type="button" aria-label="Open law course"></button>
         <button class="philosophy-hotspot magical-dust" type="button" aria-label="Open philosophy course"></button>
         <button class="psychology-hotspot magical-dust" type="button" aria-label="Open psychology course"></button>
-        <button class="linguistics-hotspot magical-dust" type="button"
-            aria-label="Open course linguistics course"></button>
+        <button class="linguistics-hotspot magical-dust" type="button"aria-label="Open course linguistics course"></button>
         <button class="movie-hotspot magical-dust" type="button" aria-label="Open how movies speak course"></button>
-        <button class="screenwriting-hotspot magical-dust" type="button"
-            aria-label="Open screen writing course"></button>
+        <button class="screenwriting-hotspot magical-dust" type="button"aria-label="Open screen writing course"></button>
         <button class="screenplay-hotspot magical-dust" type="button" aria-label="Open course library"></button>
         <button class="dom-hotspot magical-dust" type="button" aria-label="Open JavaScript and DOM course"></button>
-        <button class="vangogh-hotspot magical-dust" type="button"
-            aria-label="Open Johanna Van Gogh biography"></button>
+        <button class="vangogh-hotspot magical-dust" type="button" aria-label="Open Johanna Van Gogh biography"></button>
+    <button class="buddhism-hotspot magical-dust" type="button" aria-label="Open course library"></button>
+
         <button class="contact-hotspot orbiting-envelope" type="button" aria-label="Write a letter to Daisy"></button>
 
         <div class="cat-eye eye-left"></div>
@@ -1623,6 +1635,7 @@
         const plannerHotspot = document.querySelector(".planner-hotspot");
         const vangoghHotspot = document.querySelector(".vangogh-hotspot");
         const contactHotspot = document.querySelector(".contact-hotspot");
+        const buddhismHotspot = document.querySelector(".buddhism-hotspot");
 
 
 
@@ -1715,6 +1728,10 @@
         vangoghHotspot.addEventListener("click", () => {
             openMiniWindow("johanna.html", "Course Library");
         });
+
+        buddhismHotspot.addEventListener("click", () => {
+openMiniWindow("buddhism.html", "Course Library");
+});
 
 
 

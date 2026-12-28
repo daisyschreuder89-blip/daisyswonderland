@@ -298,7 +298,7 @@
       <div class="brand">🔭 TONIGHT’S SKY</div>
       <div class="clock">
         <div id="date"></div>
-        <div><span id="time"></span> · <span id="temp">--°C</span><span id="tempLabel" class="muted">@ Best
+        <div><span id="temp">--°C</span> <span id="tempLabel" class="muted">@ Best
             Viewing</span></div>
       </div>
     </header>
@@ -376,9 +376,15 @@
       return hor.altitude;
     }
 
-    function altitudeForRaDec(ra, dec, date) {
+    function raDecPosition(ra, dec, date) {
       const hor = Astronomy.Horizon(date, observer, ra, dec, "normal");
-      return hor.altitude;
+      return { altitude: hor.altitude, azimuth: hor.azimuth, direction: compass(hor.azimuth) };
+    }
+
+    // Approximate clear sector of a south-facing balcony: east through south to west.
+    // Buildings, trees, balcony walls and overhangs are not modeled.
+    function inBalconySector(azimuth) {
+      return azimuth >= 90 && azimuth <= 270;
     }
 
     function compass(azimuth) {
@@ -414,15 +420,20 @@
 
     function bestPlanetTargets(samples) {
       return PLANETS.map(p => {
-        let best = null;
+        let best = null, balconyBest = null;
         for (const date of samples) {
           const pos = bodyPosition(p.body, date);
           if (!best || pos.altitude > best.altitude) best = { ...pos, date };
+          if (inBalconySector(pos.azimuth) && pos.altitude >= 12 &&
+              (!balconyBest || pos.altitude > balconyBest.altitude)) {
+            balconyBest = { ...pos, date };
+          }
         }
         const illum = Astronomy.Illumination(p.body, best?.date || new Date());
         return {
           ...p,
           ...best,
+          balconyBest,
           magnitude: illum.mag
         };
       })
@@ -432,12 +443,16 @@
 
     function bestDeepSkyTargets(samples) {
       return DEEP_SKY.map(obj => {
-        let best = null;
+        let best = null, balconyBest = null;
         for (const date of samples) {
-          const altitude = altitudeForRaDec(obj.ra, obj.dec, date);
-          if (!best || altitude > best.altitude) best = { altitude, date };
+          const pos = raDecPosition(obj.ra, obj.dec, date);
+          if (!best || pos.altitude > best.altitude) best = { ...pos, date };
+          if (inBalconySector(pos.azimuth) && pos.altitude >= 18 &&
+              (!balconyBest || pos.altitude > balconyBest.altitude)) {
+            balconyBest = { ...pos, date };
+          }
         }
-        return { ...obj, ...best };
+        return { ...obj, ...best, balconyBest };
       })
         .filter(x => x.altitude >= 18)
         .sort((a, b) => (b.altitude - b.difficulty * 6) - (a.altitude - a.difficulty * 6));
@@ -600,10 +615,14 @@
 
     function renderTarget(t) {
       const rating = altitudeRating(t.altitude, t.difficulty || 1);
+      const onBalconySide = inBalconySector(t.azimuth);
+      const balconyNote = onBalconySide ? "South-facing side" :
+        t.balconyBest ? `Balcony: ${fmtTime(t.balconyBest.date)} · ${t.balconyBest.direction} ${Math.round(t.balconyBest.altitude)}°` :
+        "Other side of house";
       return `<div class="target">
     <div class="obj-icon">${t.icon}</div>
-    <div><div class="obj-name">${t.name}</div><div class="muted">${t.code || ""}${t.code ? " · " : ""}${t.type}</div></div>
-    <div class="when"><div class="label">Best time</div><div class="big" style="font-size:23px">${fmtTime(t.date)}</div><div class="muted">${Math.round(t.altitude)}° above horizon</div></div>
+    <div><div class="obj-name">${t.name}</div><div class="muted">${t.code || ""}${t.code ? " · " : ""}${t.type}</div><div class="muted" style="font-size:13px">${balconyNote}</div></div>
+    <div class="when"><div class="label">Best time</div><div class="big" style="font-size:23px">${fmtTime(t.date)}</div><div class="muted">${Math.round(t.altitude)}° above horizon · ${t.direction}</div></div>
     <div class="rating">${stars(rating)}</div>
   </div>`;
     }
@@ -671,12 +690,10 @@
         document.querySelector("#app").innerHTML = `<div class="error"><strong>Couldn’t load the live sky.</strong><br>${err.message}<br><br>This page needs internet access for weather and the astronomy library.</div>`;
       }
     }
-    function updateClock() {
-      const n = new Date();
-      document.querySelector("#date").textContent = fmtDate(n);
-      document.querySelector("#time").textContent = fmtTime(n);
+    function updateDate() {
+      document.querySelector("#date").textContent = fmtDate(new Date());
     }
-    updateClock(); setInterval(updateClock, 30000); render(); setInterval(render, 30 * 60 * 1000);
+    updateDate(); setInterval(updateDate, 30000); render(); setInterval(render, 30 * 60 * 1000);
   </script>
 </body>
 

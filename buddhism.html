@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一念之间 · Wonderland Library</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    padding:14px;
+    background:#343b32;
+    color:#41483c;
+    font-family:'Cormorant Garamond','Noto Serif SC',Georgia,serif
+}
+button,a {
+    font:inherit;
+    color:inherit
+}
+button {
+    cursor:pointer
+}
+.cover {
+    max-width:1250px;
+    margin:auto;
+    padding:12px;
+    background:#4c5747;
+    border:1px solid #87917a;
+    box-shadow:0 12px 35px #0006,inset 0 0 0 5px #303a30;
+    border-radius:5px
+}
+.book {
+    display:grid;
+    grid-template-columns:44% 56%;
+    min-height:calc(100dvh - 54px);
+    background:#e9dfc4;
+    box-shadow:0 0 0 2px #b9ad8f;
+    overflow:hidden
+}
+.art {
+    position:relative;
+    min-height:570px;
+    background:#e9dfc4 url('buddhism-cover.webp') center/cover no-repeat;
+    border-right:1px solid #a99e81;
+    box-shadow:inset -12px 0 22px #554c342c
+}
+.title {
+    position:absolute;
+    top:8%;
+    right:8%;
+    writing-mode:vertical-rl;
+    font:clamp(38px,5vw,72px)/1.25 'Ma Shan Zheng','Noto Serif SC',serif;
+    letter-spacing:.15em;
+    color:#303c32;
+    text-shadow:0 1px #eee4ce
+}
+.seal {
+    display:inline-grid;
+    place-items:center;
+    background:#a34837;
+    color:#f5e8cd;
+    border:3px double #e5c3a2;
+    padding:5px;
+    font:16px 'Noto Serif SC',serif;
+    writing-mode:horizontal-tb;
+    letter-spacing:0
+}
+.art-caption {
+    position:absolute;
+    bottom:5%;
+    left:6%;
+    right:6%;
+    text-align:center;
+    background:#eee4cdd9;
+    padding:12px;
+    border-top:1px solid #a9a38b
+}
+.art-caption strong {
+    display:block;
+    font-size:clamp(20px,3vw,32px);
+    font-weight:500
+}
+.art-caption small {
+    font-size:15px;
+    letter-spacing:.08em
+}
+.page {
+    position:relative;
+    padding:clamp(20px,4vw,52px);
+    background:radial-gradient(ellipse at 65% 35%,#f4ecd8,#e5d9bb);
+    box-shadow:inset 10px 0 25px #665b3920;
+    display:flex;
+    flex-direction:column;
+    min-width:0
+}
+.page:before {
+    content:'';
+    position:absolute;
+    inset:12px;
+    border:1px solid #a5aa8e;
+    pointer-events:none
+}
+.eyebrow {
+    text-align:center;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:#747b66
+}
+.heading {
+    text-align:center;
+    font:36px 'Ma Shan Zheng','Noto Serif SC',serif;
+    margin:18px 0 0
+}
+.sub {
+    text-align:center;
+    font-size:20px;
+    font-style:italic;
+    margin:5px 0 20px
+}
+.rule {
+    height:1px;
+    background:linear-gradient(90deg,transparent,#89917b,transparent);
+    margin:8px 0 20px
+}
+.chapter {
+    display:flex;
+    align-items:baseline;
+    width:100%;
+    gap:12px;
+    text-align:left;
+    border:0;
+    border-bottom:1px solid #a7aa904f;
+    background:none;
+    padding:14px 0;
+    font-size:21px
+}
+.chapter:hover {
+    color:#a34837
+}
+.num {
+    font-size:14px;
+    color:#8a7960
+}
+.dots {
+    flex:1;
+    border-bottom:1px dotted #8a927e
+}
+.foot {
+    margin-top:auto;
+    padding-top:28px;
+    text-align:center;
+    font-size:15px;
+    color:#737b66;
+    letter-spacing:.12em
+}
+.music {
+    background:none;
+    border:1px solid #a34837;
+    color:#a34837;
+    padding:5px 10px;
+    margin-top:12px
+}
+.reader {
+    display:none;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    background:#eee5ce
+}
+.reading .page {
+    display:none
+}
+.reading .reader {
+    display:flex
+}
+.reading .book {
+    grid-template-columns:28% 72%;
+    height:calc(100dvh - 54px);
+    min-height:0
+}
+.reading .art {
+    min-height:0
+}
+.reading .title {
+    font-size:42px
+}
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    padding:10px 14px;
+    border-bottom:1px solid #a6aa92
+}
+.toolbar strong {
+    flex:1;
+    font-size:19px
+}
+.toolbar button,.toolbar a {
+    background:transparent;
+    border:1px solid #9a9f86;
+    padding:5px 9px;
+    text-decoration:none;
+    font-size:16px
+}
+.toolbar button:hover,.toolbar a:hover {
+    background:#d7dbc5
+}
+.reader iframe {
+    width:100%;
+    flex:1;
+    border:0;
+    min-height:0
+}
+.message {
+    padding:35px;
+    text-align:center;
+    font-size:22px
+}
+.full {
+    padding:0
+}
+.full .cover {
+    padding:0;
+    max-width:none;
+    border:0
+}
+.full .book {
+    display:block;
+    height:100dvh
+}
+.full .art {
+    display:none
+}
+.full .reader {
+    height:100%
+}
+button:focus-visible,a:focus-visible {
+    outline:2px solid #a34837;
+    outline-offset:3px
+}
+@media(max-width:650px) {
+    body {
+        padding:5px
+    }
+    .cover {
+        padding:6px
+    }
+    .book {
+        grid-template-columns:1fr
+    }
+    .art {
+        min-height:420px
+    }
+    .page {
+        padding:30px 25px;
+        min-height:430px
+    }
+    .reading .book {
+        display:block;
+        height:calc(100dvh - 24px)
+    }
+    .reading .art {
+        display:none
+    }
+    .reading .reader {
+        height:100%
+    }
+    .full .book {
+        height:100dvh
+    }
+    .chapter {
+        font-size:19px
+    }
+}
+/* Cool ink-wash edition */
+body {
+    background:#303936;
+    color:#35423e
+}
+.cover {
+    background:#46534e;
+    border-color:#82918a;
+    box-shadow:0 12px 35px #0006,inset 0 0 0 5px #303936
+}
+.book {
+    background:#f0f1ed;
+    box-shadow:0 0 0 2px #a9b2ac
+}
+.art {
+    background-color:#f0f1ed;
+    border-color:#a9b2ac;
+    box-shadow:none;
+    isolation:isolate
+}
+.art:before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:inherit;
+    background-position:center;
+    background-size:cover;
+    filter:grayscale(1) contrast(.94) brightness(1.07);
+    z-index:-1
+}
+.title {
+    color:#303d38;
+    text-shadow:none
+}
+.seal {
+    color:#f5f1ec;
+    border-color:#d7b4a9
+}
+.art-caption {
+    background:none;
+    border:0;
+    padding:0;
+    bottom:4%;
+    left:5%;
+    right:5%;
+    color:#35423e;
+    text-shadow:0 1px 3px #fff,0 0 10px #fff
+}
+.art-caption strong {
+    font-size:clamp(18px,2.5vw,27px)
+}
+.art-caption small {
+    font-size:13px
+}
+.page {
+    background:radial-gradient(ellipse at 65% 35%,#fafbf8,#e5e9e5);
+    box-shadow:inset 10px 0 25px #34463e12
+}
+.page:before {
+    border-color:#b0bbb3
+}
+.eyebrow,.foot {
+    color:#64756c
+}
+.rule {
+    background:linear-gradient(90deg,transparent,#899a90,transparent)
+}
+.chapter {
+    border-color:#a7b5ac60
+}
+.num {
+    color:#75857b
+}
+.dots {
+    border-color:#98a79e
+}
+.reader {
+    background:#edf0ed
+}
+.toolbar {
+    border-color:#a6b4ac
+}
+.toolbar button,.toolbar a {
+    border-color:#9aa99f
+}
+.toolbar button:hover,.toolbar a:hover {
+    background:#dce5df
+}
+.reading .art-caption {
+    display:none
+}
+[hidden]{display:none!important}.chapter small{display:block;font-size:14px;color:#64756c}.chapter .label{min-width:0;overflow-wrap:anywhere}.reader article{overflow:auto;flex:1;min-height:0;text-align:left;line-height:1.7}.reader .toolbar:last-child{justify-content:space-between;border-top:1px solid #a6b4ac;border-bottom:0}.toolbar button:disabled{opacity:.4;cursor:default}.reading .book{min-height:0}.chapter .dots{min-width:8px}.title{max-height:85%;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="cover">
+<main class="book">
+<section class="art" id="art">
+<div class="title"><span id="cover-title">一念之间</span> <span class="seal" id="seal">静心</span>
+</div>
+<div class="art-caption"><strong id="course-title">Buddhist Philosophy &amp; Wisdom</strong><small id="course-subtitle">The Mind, Suffering, and the Art of Living</small>
+</div>
+</section>
+<section class="page">
+<div class="eyebrow">Daisy’s Wonderland Library</div>
+<h1 class="heading">目录</h1>
+<div class="sub">Contents</div>
+<div class="rule">
+</div>
+<nav id="list">
+</nav>
+<div class="foot"><span id="motto">觉知 · 慈悲 · 智慧</span><br><button class="music" id="music" hidden>梵音 · Play</button><audio id="audio" loop preload="none"></audio>
+</div>
+</section>
+<section class="reader">
+<div class="toolbar"><button id="back">← 目录</button><strong id="heading"></strong><button id="expand">Full-page view</button><a id="separate" target="_blank" rel="noopener">Open PDF ↗</a>
+</div>
+<iframe id="pdf" title="Course PDF">
+</iframe>
+<article class="message" id="text" hidden></article><div class="toolbar"><button id="prev">‹ Previous</button><button id="next">Next ›</button></div>
+</section>
+</main>
+</div>
+<script>
+// CUSTOMIZE YOUR COURSE HERE
+// Put cover image and PDFs beside this HTML file.
+// Each chapter: title, pdf, page (1-based); optional description or content (HTML).
+const courseTitle = "Buddhist Philosophy & Wisdom";
+const courseSubtitle = "The Mind, Suffering, and the Art of Living";
+const coverImage = "buddhism-cover.jpg";
+const coverTitle = "一念之间";
+const coverSeal = "静心";
+const courseMotto = "觉知 · 慈悲 · 智慧";
+const musicFile = ""; // Optional audio filename
+const musicLabel = "梵音";
+
+const chapters = [
+        { title: '佛教的起源、传承与语言 · Undersatanding Buddhism ',pdf: '佛学_Module 1-2.pdf', page: 1 },
+        { title: '佛教核心思想 · Foundations OF Buddhist Philosophy', pdf: '佛学_Module 1-2.pdf', page: 9 },
+        { title: '欲望、执着与痛苦 · Desire, Attachment & Suffering', pdf: '佛学_Module 3.pdf', page: 1 },
+        { title: '佛教心理学 · Buddhist Psychology', pdf: '佛学_Module 4-5.pdf', page: 1 },
+        { title: '佛经选读 · Reading Buddhist Classics', pdf: '佛学_Module 4-5.pdf', page: 8 },
+         { title: '东亚佛学与禅宗 · East Asian Buddhism & Zen', pdf: '佛学_Module 6-7.pdf', page: 1 },
+          { title: '佛乐与梵音 · Buddhist Music & Chanting', pdf: '佛学_Module 6-7.pdf', page: 10 }
+    ];
+
+// Everything below works automatically.
+const $ = id => document.getElementById(id);
+let current = 0;
+document.title = `${courseTitle} · Wonderland Library`;
+$("art").style.backgroundImage = `url(${JSON.stringify(coverImage)})`;
+$("cover-title").textContent = coverTitle;
+$("seal").textContent = coverSeal;
+$("seal").hidden = !coverSeal;
+$("course-title").textContent = courseTitle;
+$("course-subtitle").textContent = courseSubtitle;
+$("motto").textContent = courseMotto;
+const book = document.body;
+const expandedClass = "full";
+const fullLabel = "Full-page view";
+const bookLabel = "Show book";
+
+const frame = $("pdf"), separate = $("separate");
+function showChapter(i) {
+    const c = chapters[i];
+    if (!c) return;
+    current = i;
+    book.classList.add("reading");
+    $("heading").textContent = c.title;
+    frame.hidden = !c.pdf;
+    separate.hidden = !c.pdf;
+    $("text").hidden = !!c.pdf;
+    if (c.pdf) {
+        const url = new URL(c.pdf, location.href);
+        url.searchParams.set("chapter", i + 1);
+        url.hash = `page=${c.page || 1}&view=FitH`;
+        frame.src = separate.href = url.href;
+    } else {
+        frame.removeAttribute("src");
+        separate.removeAttribute("href");
+        $("text").innerHTML = c.content || "<p>PDF coming soon.</p>";
+    }
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === chapters.length - 1;
+    window.scrollTo(0, 0);
+}
+chapters.forEach((c, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chapter";
+    const number = document.createElement("span");
+    number.className = "num number";
+    number.textContent = String(i + 1).padStart(2, "0");
+    const label = document.createElement("span");
+    label.className = "label";
+    const title = document.createElement("strong");
+    title.style.fontWeight = "normal";
+    title.textContent = c.title;
+    label.append(title);
+    if (c.description) {
+        const desc = document.createElement("small");
+        desc.textContent = c.description;
+        label.append(desc);
+    }
+    button.append(number, label, Object.assign(document.createElement("span"), {className: "dots"}));
+    button.onclick = () => showChapter(i);
+    $("list").append(button);
+});
+$("back").onclick = () => {
+    book.classList.remove("reading", expandedClass);
+    $("expand").textContent = fullLabel;
+    frame.removeAttribute("src");
+};
+$("expand").onclick = () => {
+    $("expand").textContent = book.classList.toggle(expandedClass) ? bookLabel : fullLabel;
+};
+$("prev").onclick = () => showChapter(current - 1);
+$("next").onclick = () => showChapter(current + 1);
+if ($("start")) {
+    $("start").hidden = !chapters.length;
+    $("start").onclick = () => showChapter(0);
+}
+
+if (musicFile) {
+    $("music").hidden = false;
+    $("music").textContent = `${musicLabel} · Play`;
+    $("audio").src = musicFile;
+    $("music").onclick = async () => {
+        const a = $("audio");
+        if (a.paused) {
+            try { await a.play(); $("music").textContent = `${musicLabel} · Pause`; }
+            catch (e) { $("music").textContent = `${musicLabel} · Audio unavailable`; }
+        } else { a.pause(); $("music").textContent = `${musicLabel} · Play`; }
+    };
+}
+</script>
+</body>
+</html>
